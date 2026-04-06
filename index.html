@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TODO App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="header__title">TODO</h1>
+      <button id="darkModeToggle" class="btn btn--icon" aria-label="ダークモード切替">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </button>
+    </header>
+
+    <form id="taskForm" class="form">
+      <div class="form__row">
+        <input
+          type="text"
+          id="taskInput"
+          class="form__input"
+          placeholder="新しいタスクを入力..."
+          maxlength="200"
+          required
+        />
+        <select id="prioritySelect" class="form__select">
+          <option value="medium">中</option>
+          <option value="high">高</option>
+          <option value="low">低</option>
+        </select>
+        <button type="submit" class="btn btn--primary">追加</button>
+      </div>
+    </form>
+
+    <div class="filters">
+      <button class="btn btn--filter active" data-filter="all">すべて</button>
+      <button class="btn btn--filter" data-filter="active">未完了</button>
+      <button class="btn btn--filter" data-filter="completed">完了済み</button>
+    </div>
+
+    <div class="task-stats" id="taskStats"></div>
+
+    <ul id="taskList" class="task-list"></ul>
+
+    <div id="emptyState" class="empty-state hidden">
+      <p>タスクがありません</p>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__overlay" id="modalOverlay"></div>
+    <div class="modal__content">
+      <h2 id="modalTitle" class="modal__title">タスクを編集</h2>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <div class="form__row form__row--vertical">
+          <input
+            type="text"
+            id="editInput"
+            class="form__input"
+            placeholder="タスク名"
+            maxlength="200"
+            required
+          />
+          <select id="editPriority" class="form__select">
+            <option value="high">高</option>
+            <option value="medium">中</option>
+            <option value="low">低</option>
+          </select>
+        </div>
+        <div class="modal__actions">
+          <button type="button" id="cancelEdit" class="btn btn--secondary">キャンセル</button>
+          <button type="submit" class="btn btn--primary">保存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
